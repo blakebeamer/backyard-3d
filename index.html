@@ -67,6 +67,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-ui)}
 .stat.warn{border-color:var(--warn);background:var(--warn-soft)}
 .stat.warn b{color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.propcard{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--panel-2);display:grid;gap:7px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.propcard[hidden]{display:none}
+.propcard b{color:var(--fg)}
+.pc-row{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:start}
+.pc-row i{width:14px;height:6px;border-radius:2px;margin-top:5px}
+.pc-row i.hatch{background:repeating-linear-gradient(135deg,#ffba3c 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px #ffba3c;height:10px;margin-top:3px}
+.pc-foot{font-size:10.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pc-foot button{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 11px var(--font-ui);padding:3px 8px;border-radius:6px;cursor:pointer}
 .chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--chip);border-radius:16px;padding:5px 10px 5px 8px;font-size:12px;cursor:pointer;user-select:none}
 .chips input{accent-color:var(--accent);margin:0}
 .fold{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
@@ -114,25 +122,95 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-ui)}
 .pick{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12.5px;line-height:1.35}
 .pick .chip{width:30px;height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .pick small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.pick.fin{align-items:start}
+.fin-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fin-row button{width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:transform .12s}
+.fin-row button:hover{transform:scale(1.1)}
+.fin-row button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 2px var(--panel),0 0 0 3.5px var(--fg)}
+.fin-row button[data-k="weathered"]{background:repeating-linear-gradient(90deg,#9a9185 0 4px,#8a8276 4px 8px)}
+.fin-go{margin-top:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 11px var(--font-ui);padding:4px 9px;border-radius:6px;cursor:pointer}
+.fin-go:hover{background:var(--panel-2)}
 .pn-foot{font-size:11.5px;line-height:1.45;color:var(--muted);padding:10px 16px 14px;border-top:1px solid var(--line)}
 #wrap{position:relative;flex:1;min-width:0;background:var(--bg);touch-action:none}
 #wrap canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;width:100%;height:100%;outline:none}
 .compass{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:14px;width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 5px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}
 .compass svg{width:34px;height:34px}
 .compass text{font:700 9px var(--font-ui);fill:var(--fg)}
-.zbtns{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:70px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 1px 5px rgba(0,0,0,.15);overflow:hidden;z-index:3}
-.zbtns button{width:34px;height:32px;border:none;background:none;color:var(--fg);font:600 17px var(--font-ui);cursor:pointer}
-.zbtns button+button{border-top:1px solid var(--line)}
-.zbtns button:hover{background:var(--panel-2)}
-.dmode{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:146px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 1px 5px rgba(0,0,0,.15);overflow:hidden;z-index:3}
-.dmode button{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:6px 0 5px;border:none;background:none;color:var(--muted);font:600 10.5px var(--font-ui);cursor:pointer}
+.compass{cursor:pointer;padding:0;color:inherit}.compass:hover{background:var(--panel-2)}
+.zbtns{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:70px;display:grid;grid-template-columns:repeat(2,38px);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 5px rgba(0,0,0,.15);overflow:hidden;z-index:3}
+.zbtns button{height:36px;border:none;background:var(--panel);color:var(--fg);font:600 18px var(--font-ui);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.zbtns button svg{width:19px;height:19px;flex:none}
+.zbtns button.wide{grid-column:span 2;height:32px;font:600 11.5px var(--font-ui);color:var(--muted)}
+.zbtns button.wide svg{width:15px;height:15px}
+.zbtns button:hover{background:var(--panel-2)}.zbtns button.wide:hover{color:var(--fg)}
+.zbtns button:active,.zbtns button.held{background:var(--accent-soft);color:var(--accent)}
+.coach{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 32px));background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:18px 18px 14px;z-index:8;font:14px/1.4 var(--font-ui)}
+.coach[hidden]{display:none}
+.coach h3{margin:0 0 12px;font:650 16px var(--font-ui)}
+.coach ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.coach li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center}
+.coach li i{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.coach li i svg{width:24px;height:24px}
+.coach li b{display:block;font-weight:650}.coach li span{color:var(--muted);font-size:12.5px}
+.coach .go{margin-top:14px;width:100%;height:42px;border:none;border-radius:10px;background:var(--accent);color:#fff;font:650 14px var(--font-ui);cursor:pointer}
+.dmode{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:248px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 1px 5px rgba(0,0,0,.15);overflow:hidden;z-index:3}
+.dmode button{display:flex;flex-direction:column;align-items:center;gap:2px;width:78px;padding:6px 0 5px;border:none;background:none;color:var(--muted);font:600 10.5px var(--font-ui);cursor:pointer}
 .dmode button svg{width:17px;height:17px}
 .dmode button+button{border-top:1px solid var(--line)}
 .dmode button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .badge{position:absolute;left:14px;bottom:max(14px,env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:11.5px var(--font-num);color:var(--muted);box-shadow:0 1px 5px rgba(0,0,0,.12);max-width:calc(100% - 28px)}
 .badge b{color:var(--fg);font-weight:600}
-.seasons{display:flex;gap:2px;margin-bottom:5px}.seasons button{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 11px var(--font-ui);padding:3px 7px;border-radius:5px;cursor:pointer}.seasons button[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.env{width:292px;padding:8px 10px 9px;max-height:calc(100% - 28px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.env-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.seg{display:flex;flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:var(--muted);font:600 11.5px var(--font-ui);padding:5px 8px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg .dot{width:7px;height:7px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 0 rgba(47,179,107,.5);animation:livePulse 2.4s infinite}
+.seg button[aria-pressed="false"] .dot{background:var(--faint);animation:none}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(47,179,107,.55)}70%{box-shadow:0 0 0 6px rgba(47,179,107,0)}100%{box-shadow:0 0 0 0 rgba(47,179,107,0)}}
+.env-min{width:28px;height:28px;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:7px;cursor:pointer;display:grid;place-items:center;padding:0}
+.env-min svg{width:14px;height:14px;transition:transform .2s}.env-min[aria-expanded="false"] svg{transform:rotate(180deg)}
+.env-min:hover{color:var(--fg);background:var(--panel-2)}
+#sunline{line-height:1.45}
+.env-body{margin-top:2px}
+.env.min .env-body>#simui>.env-sec:not(.transport),.env.min #waterui,.env.min #radarbox{display:none!important}
+.env-sec{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.env-lbl{font:700 10px var(--font-ui);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.env-lbl-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:0}
+#waterui.on .env-lbl-row{margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 11px var(--font-ui);padding:4px 8px;border-radius:999px;cursor:pointer}
+.chips button:hover{background:var(--panel-2)}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.env-row{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:8px;margin-top:7px;font:600 11px var(--font-ui);color:var(--fg)}
+.env-row output{font:11px var(--font-num);color:var(--muted);text-align:right;white-space:nowrap}
+.env-row input[type=range]{width:100%;accent-color:var(--fg);margin:0}
+.transport{display:flex;align-items:center;gap:9px}
+.play{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:var(--fg);color:var(--panel);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.play svg{width:16px;height:16px}.play .i-pause{display:none}.play.on .i-pause{display:block}.play.on .i-play{display:none}
+.tp-main{flex:1;min-width:0}.spd button{padding:3px 7px;font-size:10.5px}
+.tp-clock{font:11px var(--font-num);color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-clock b{color:var(--fg)}
+.sw{position:relative;display:inline-block;width:32px;height:18px;flex:none;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.sw input:checked+i{background:#2a7fb8}.sw input:checked+i::after{transform:translateX(14px)}
+.sw input:focus-visible+i{outline:2px solid #2a7fb8;outline-offset:2px}
+.wstats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.wstats div{background:var(--panel-2);border-radius:7px;padding:5px 7px;font:10px var(--font-ui);color:var(--muted);line-height:1.3}
+.wstats b{display:block;font:600 13px var(--font-num);color:var(--fg)}
+.wstats .wide{grid-column:1/-1}
+.env-foot{display:flex;align-items:flex-start;gap:8px;margin-top:7px;font:10.5px/1.35 var(--font-ui);color:var(--muted)}
+.env-foot span{flex:1}
+.env-foot button{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 10.5px var(--font-ui);padding:3px 8px;border-radius:6px;cursor:pointer}
+.wlegend{display:flex;align-items:center;gap:6px;margin-top:7px;font:10px var(--font-num);color:var(--muted)}
+.wlegend i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#bfe9f2,#4fb3d9,#1f6fb8,#3a2f8f,#7a2a8c)}.wlegend.q i{background:linear-gradient(90deg,#9edbf5,#339ee9,#0d40b3)}
+.wtag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transform:translate(-50%,-100%);background:var(--fg);color:var(--panel);font:600 11px var(--font-num);padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.wtag::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--fg)}
+body[data-mode="elec"] #waterui{display:none}
+#radarbox{display:flex;align-items:center;gap:9px;margin-top:6px;line-height:1.35}#radarbox #radar{width:64px;height:64px;flex:none;cursor:zoom-in;border-radius:50%;transition:width .2s,height .2s}#radarbox.big{flex-direction:column;align-items:flex-start}#radarbox.big #radar{width:168px;height:168px;cursor:zoom-out}#radarcap{font-size:11px}
 #err{position:absolute;inset:auto 14px 60px 14px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:12.5px}
 button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 }
@@ -187,7 +265,7 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
 .tool[aria-expanded="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
 .pop{position:absolute;left:0;top:calc(100% + 8px);width:300px;max-height:calc(100vh - 190px);overflow:auto;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.2);border-radius:12px;padding:12px 14px}
 .pop-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
-.badge{left:auto;right:76px;top:14px;bottom:auto;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.14);z-index:4}
+.badge{left:auto;right:106px;top:14px;bottom:auto;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.14);z-index:4}
 /* notes card */
 .note{position:absolute;left:14px;bottom:84px;width:380px;max-height:calc(100% - 84px - 84px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:4;animation:noteIn .18s ease-out}
 @keyframes noteIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -224,16 +302,26 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
 .tnote{display:flex;align-items:center;gap:5px;height:40px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 12.5px var(--font-ui);cursor:pointer}
 .tnote svg{width:17px;height:17px}
 .tnote[aria-pressed="true"]{color:var(--fg);background:var(--accent-soft);border-color:var(--faint)}
-.fut{position:absolute;right:14px;top:246px;width:330px;max-height:calc(100% - 246px - 90px);overflow:auto;margin:0;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:4}
+.fut{position:absolute;right:14px;top:350px;width:330px;max-height:calc(100% - 350px - 90px);overflow:auto;margin:0;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:4}
 .zbtns,.dmode,.compass{z-index:5}
 #labels{z-index:1}
+.attrib{position:absolute;right:10px;bottom:6px;font-size:10.5px;color:var(--muted);background:color-mix(in srgb,var(--panel) 70%,transparent);padding:2px 6px;border-radius:5px;z-index:4}.attrib a{color:inherit}
+body[data-mode="elec"] .attrib{bottom:auto;top:auto;right:10px;bottom:72px}
+@media (max-width:720px){.attrib{bottom:64px}}
 .fut-more>summary{cursor:pointer;font-weight:600;margin-top:10px;color:var(--muted)}.fut-more[open]>summary{color:var(--fg)}
 @media (max-width:980px){body[data-mode="elec"] .badge{right:auto;left:14px;top:72px}}
 @media (max-width:720px){
+  .env{width:auto;max-height:calc(100% - 80px)}
   .topbar{left:10px;top:10px;gap:6px;max-width:calc(100% - 76px)}
   #app{flex-direction:column-reverse}
   #dpanel{width:auto;height:46%;border-right:none;border-top:1px solid var(--line)}
   .dp-foot{display:none}
+  .zbtns{top:66px;right:10px}
+  .zbtns button.wide{grid-column:span 1;height:36px}.zbtns button.wide span{display:none}.zbtns button.wide svg{width:18px;height:18px}
+  .dmode{top:224px;right:10px}.dmode button{width:78px}
+  .env{right:100px!important}
+  .compass{right:10px;top:10px}
+  .coach{padding:14px 14px 12px;font-size:13px}.coach h3{margin-bottom:8px;font-size:15px}.coach ul{gap:7px}.coach li{grid-template-columns:32px 1fr}.coach li i{width:32px;height:32px}.coach li i svg{width:19px;height:19px}.coach li span{display:none}.coach .go{margin-top:10px;height:38px}
   .brand{display:none}
   .badge{left:10px!important;right:auto!important;top:60px!important}
   body[data-mode="design"] .badge{top:10px!important}
@@ -246,6 +334,7 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
 </style>
 </head>
 <body>
+
 <div id="app">
   <aside id="dpanel" aria-label="Design">
     <div class="dp-head">
@@ -255,7 +344,15 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
     <div class="dp-scroll">
       <section class="dp-sec"><h2>Views</h2><div class="dp-views" id="dviews"></div><div class="dp-about" id="dabout"></div></section>
       <section class="dp-sec"><h2>Materials</h2><div id="dmats"></div></section>
-      <section class="dp-sec"><h2>Show</h2><div class="chips" id="layers"></div></section>
+      <section class="dp-sec"><h2>Show</h2><div class="chips" id="layers"></div>
+        <div class="propcard" id="propcard" hidden>
+          <div class="pc-row"><i style="background:#fff;box-shadow:inset 0 0 0 1px #999"></i><span><b>Property line</b> · TCAD parcel, approx. ±5 ft. The lot runs ~20 ft past the back fence</span></div>
+          <div class="pc-row"><i class="hatch"></i><span><b>Rear easements</b> · 25' drainage + utility, and 7.5' utility (plat 78/362). Nothing permanent back here</span></div>
+          <div class="pc-row"><i style="background:#2bb3a3"></i><span><b>Critical Water Quality Zone</b> · starts about at the back fence</span></div>
+          <div class="pc-row"><i style="background:#7fd6cf"></i><span><b>Transition zone</b> · house and yard, Barton Springs Zone. ~29% of the lot is roof or paving today (2021)</span></div>
+          <div class="pc-row"><i style="background:#3d8fe0"></i><span><b>Creek</b> · ~50 ft behind the fence. Not in a mapped floodplain</span></div>
+          <div class="pc-foot">Public records, Nov 2026 · <button type="button" id="prop-fit">See the whole lot</button></div>
+        </div></section>
       <details class="dp-sec dp-fold"><summary>Grade levels</summary>
         <div class="dp-row"><span class="hint">Measured from the patio slab. Set a step to 0 to merge two levels.</span><button type="button" class="link-btn" id="g-reset">Reset</button></div>
         <div class="ctl"><div class="ctl-top"><label for="g-pad">Pad level</label><output id="o-pad"></output></div><input type="range" id="g-pad" min="-12" max="0" step="1"></div>
@@ -265,13 +362,32 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
         <div class="stats" id="stats"></div>
       </details>
     </div>
-    <div class="dp-foot">To scale. Drag to move, right-drag (or hold R) to turn, scroll to zoom.</div>
+    <div class="dp-foot">To scale. Drag to move, scroll to zoom, the buttons on the right turn and tilt. Lost? Reset view.</div>
   </aside>
   <main id="wrap" aria-label="3D backyard view">
-    <div class="compass" aria-hidden="true"><svg viewBox="-20 -20 40 40" id="compass"><circle r="17" fill="none" stroke="var(--line)"/><g id="needle"><path d="M0,-15 L4,0 L0,-3 L-4,0Z" fill="var(--accent)"/><text y="-6" text-anchor="middle" dy="-11">N</text></g></svg></div>
+    <button type="button" class="compass" id="compass-btn" title="Turn to face north" aria-label="Turn to face north"><svg viewBox="-20 -20 40 40" id="compass"><circle r="17" fill="none" stroke="var(--line)"/><g id="needle"><path d="M0,-15 L4,0 L0,-3 L-4,0Z" fill="var(--accent)"/><text y="-6" text-anchor="middle" dy="-11">N</text></g></svg></button>
     <div id="labels"></div>
-    <div class="zbtns"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">&minus;</button></div>
-    <div class="dmode" role="group" aria-label="What dragging does"><button type="button" id="d-move" aria-pressed="true" title="Drag moves around"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M2 10h16M10 2l-2.5 2.5M10 2l2.5 2.5M10 18l-2.5-2.5M10 18l2.5-2.5M2 10l2.5-2.5M2 10l2.5 2.5M18 10l-2.5-2.5M18 10l-2.5 2.5"/></svg>Move</button><button type="button" id="d-rot" aria-pressed="false" title="Drag rotates and tilts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16.5 9A6.5 6.5 0 1 0 15 13.5"/><path d="M16.8 4.8v4.4h-4.4"/></svg>Rotate</button></div>
+    <div class="coach" id="coach" role="dialog" aria-labelledby="coach-h" hidden>
+      <h3 id="coach-h">Getting around</h3>
+      <ul>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></i><div><b data-m="Click and drag to move" data-t="Drag one finger to move">Click and drag to move</b><span data-m="Like dragging a map" data-t="Like dragging a map">Like dragging a map</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5M11 8.5v5"/></svg></i><div><b data-m="Scroll wheel to zoom" data-t="Pinch to zoom">Scroll wheel to zoom</b><span data-m="Or use the + and &minus; buttons" data-t="Or use the + and &minus; buttons">Or use the + and &minus; buttons</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg></i><div><b data-m="Turn with the arrow buttons" data-t="Twist two fingers to turn">Turn with the arrow buttons</b><span data-m="Hold a button to keep going, or right-click and drag" data-t="Or hold the arrow buttons on the right">Hold a button to keep going, or right-click and drag</span></div></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></i><div><b data-m="Double-click to fly somewhere" data-t="Double-tap to fly somewhere">Double-click to fly somewhere</b><span data-m="Lost? Press Reset" data-t="Lost? Press the house button">Lost? Press Reset</span></div></li>
+      </ul>
+      <button type="button" class="go" id="coach-go">Got it</button>
+    </div>
+    <div class="zbtns" role="group" aria-label="Move the view">
+      <button type="button" id="z-in" data-hold="zin" title="Zoom in (+ key)" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="z-out" data-hold="zout" title="Zoom out (&minus; key)" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-hold="tl" title="Turn left (Q key)" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg></button>
+      <button type="button" data-hold="tr" title="Turn right (E key)" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3v5h-5"/></svg></button>
+      <button type="button" data-hold="up" title="Look from higher up" aria-label="Look from higher up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button type="button" data-hold="dn" title="Look from lower down" aria-label="Look from lower down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="wide" id="n-home" title="Back to the whole yard (H key)" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Reset</span></button>
+      <button type="button" class="wide" id="n-help" title="How to get around" aria-label="How to get around"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2v.1"/></svg><span>Help</span></button>
+    </div>
+    <div class="dmode" role="group" aria-label="What dragging does"><button type="button" id="d-move" aria-pressed="true" title="Dragging slides the view around"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M2 10h16M10 2l-2.5 2.5M10 2l2.5 2.5M10 18l-2.5-2.5M10 18l2.5-2.5M2 10l2.5-2.5M2 10l2.5 2.5M18 10l-2.5-2.5M18 10l-2.5 2.5"/></svg>Move</button><button type="button" id="d-rot" aria-pressed="false" title="Dragging turns and tilts the view"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16.5 9A6.5 6.5 0 1 0 15 13.5"/><path d="M16.8 4.8v4.4h-4.4"/></svg>Turn</button></div>
 
     <!-- top left: what this is, which mode, and the two settings popovers -->
     <header class="topbar">
@@ -279,10 +395,33 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
       <div class="tabs" role="group" aria-label="Mode"><button type="button" id="tab-d" aria-pressed="false">Design</button><button type="button" id="tab-e" aria-pressed="true">Electrical</button></div>
     </header>
 
-    <div class="badge" id="badge"><div class="seasons" id="seasons" role="group" aria-label="Light"><button type="button" data-k="live">Live</button><button type="button" data-k="spring">Spring</button><button type="button" data-k="summer">Summer</button><button type="button" data-k="fall">Fall</button><button type="button" data-k="winter">Winter</button></div><div id="sunline"></div></div>
+    <div class="badge env" id="badge" data-env="live">
+      <div class="env-h"><div class="seg" role="group" aria-label="Weather and time"><button type="button" data-env="live" aria-pressed="true"><i class="dot"></i>Live</button><button type="button" data-env="sim" aria-pressed="false">Simulate</button></div>
+        <button type="button" class="env-min" id="env-min" aria-expanded="true" title="Collapse"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div id="sunline"></div>
+      <div id="radarbox" hidden><canvas id="radar" width="240" height="240" role="img" aria-label="Live radar around the house, last hour" title="Click to enlarge"></canvas><div id="radarcap"></div></div>
+      <div class="env-body" id="env-body">
+        <div id="simui" hidden>
+          <div class="env-sec"><div class="env-lbl">Weather</div>
+            <div class="chips" id="wx-chips"><button type="button" data-r="0">Clear</button><button type="button" data-r="0.1">Drizzle</button><button type="button" data-r="0.4">Rain</button><button type="button" data-r="1">Heavy</button><button type="button" data-r="2.5">Storm</button><button type="button" data-r="4">Flash flood</button></div>
+            <label class="env-row"><span>Rainfall</span><input type="range" id="s-rate" min="0" max="4" step="0.05"><output id="o-rate"></output></label>
+            <label class="env-row"><span>Wind</span><input type="range" id="s-wind" min="0" max="40" step="1"><output id="o-wind"></output></label></div>
+          <div class="env-sec"><div class="env-lbl">Light</div>
+            <div class="chips" id="sea-chips"><button type="button" data-k="spring">Spring</button><button type="button" data-k="summer">Summer</button><button type="button" data-k="fall">Fall</button><button type="button" data-k="winter">Winter</button></div>
+            <label class="env-row"><span>Time</span><input type="range" id="s-time" min="0" max="23.95" step="0.05"><output id="o-time"></output></label></div>
+          <div class="env-sec transport"><button type="button" class="play" id="sim-play" aria-label="Play"><svg viewBox="0 0 16 16"><path class="i-play" d="M5 3.5v9l7-4.5z" fill="currentColor"/><path class="i-pause" d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z" fill="currentColor"/></svg></button>
+            <div class="tp-main"><div class="chips spd" id="spd-chips"><button type="button" data-s="1">1×</button><button type="button" data-s="60">1 min/s</button><button type="button" data-s="300">5 min/s</button><button type="button" data-s="900">15 min/s</button></div><div class="tp-clock" id="sim-clock"></div></div></div>
+        </div>
+        <div class="env-sec" id="waterui"><div class="env-lbl env-lbl-row"><span>Water on the ground</span><label class="sw"><input type="checkbox" id="w-on"><i></i></label></div>
+          <div id="w-more" hidden>
+            <div class="chips" id="w-view"><button type="button" data-v="surface">Surface</button><button type="button" data-v="depth">Depth</button><button type="button" data-v="flow">Flow</button></div>
+            <div class="wlegend" id="w-leg" hidden>0<i></i>6 in deep</div><div class="wstats" id="wstats"></div>
+            <div class="env-foot"><span id="w-note">Runs on the model's grades. Clay soil, roof water out the downspouts.</span><button type="button" id="w-reset">Reset</button></div></div></div>
+      </div>
+    </div>
 <!--FUTURE{-->
       <div class="fut ov" id="fut" hidden><button type="button" class="fut-x" id="fut-x" aria-label="Close">×</button>
-        <h3>Someday plan</h3><label class="louv">Pergola shade <input type="range" id="shade" min="0" max="100" value="60"> <span>open ↔ shaded</span></label>
+        <h3>Someday plan</h3><label class="louv">Canopy <input type="range" id="shade" min="0" max="100" value="60"> <span>full sun ↔ full shade</span></label>
         <details class="fut-more"><summary>Office, porch, pergola, budget</summary>
         <h3 style="margin-top:10px">The office</h3>
         <ul>
@@ -299,7 +438,9 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
           <li><b>Screened porch</b> on the old patio, built like an addition: shingle roof tied in under the eave, cedar ceiling, fan on its own switch, 6" gutters with downspouts piped to the river rock by the fence and the walkway's rock bed.</li>
           <li><b>Inside:</b> 24×48 porcelain on the slab (sloped 1/8" per ft away from the house), a 12 ft multi-slide door where the slider and window are now (engineered header, temporary shoring, a structural permit), a wide two-tread step up to it, a TV wall east of the door with a recessed media box and in-wall power, a sectional facing it, a rug, and a bistro table for morning coffee.</li>
           <li><b>Doors:</b> screen doors to the pool, to the west walkway, and to the grill deck; the side gate becomes a horizontal-slat cedar gate to match. Ring camera moves to the beam's east corner (fed from a new box off the porch circuit). Porch all-in roughly $45–80k.</li>
-          <li><b>Shade pergola</b> over the pool and pad, about 17×16 ft: white aluminum frame with a cedar inner trim and a retractable wave-shade canopy on stainless cables, so you set how much sun gets through. Posts sit clear of the electrical trench. Roughly $12–30k installed (motorized at the top end).</li>
+          <li><b>Retractable canopy</b> over the pad and pool, about 17×27 ft, with no posts: the house end hangs from roof-mount brackets on the porch beam, the far end lands on a steel ledger on the office's front wall. The 27 ft side rails are engineered steel beams painted white. A motorized fabric roof with a remote and a wind sensor runs along them: stacked in its cassette under the porch eave for full sun (just two thin rails overhead), or run out to any point up to the office for full shade.</li>
+          <li><b>In-ground pool:</b> the 10 ft tank sunk with its rim about 4" proud, on a gravel base, with a coping ring of the pad's pavers. Going permanent brings the pool rules with it, to confirm with the city: a 4 ft barrier with self-closing, self-latching gates (the hog-wire back fence likely won't count as is), alarms on house doors that open to the pool, bonding of the steel tank, the pump and a perimeter ring, and a pool permit. Check that Ranch Pools covers an in-ground install.</li>
+          <li><b>Pool equipment:</b> pump and filter move to the office's fence end, beside the mini-split, behind a cedar slat screen, on power from the office subpanel. Two buried 1-1/2" lines run about 20 ft from the tank; the longer run may want a slightly bigger pump.</li>
           <li><b>West side path:</b> the backyard steppers continue along the house, past the bins, through the side gate and down to the driveway, set in black basalt. Roughly $3–7k.</li>
           <li><b>Front yard:</b> the white rock comes out and becomes sod; a low boxwood and rosemary bed runs along the house, stops at the front stoop and wraps to the panel side, with nothing planted in the 3 ft in front of the meter and panel. Roughly $5–10k.</li>
           <li><b>All in</b>, with the office at $25–40k: about $90–165k. $100k covers it only at the low end, so phase it: porch and pergola first if those are the everyday wins, office when the budget catches up. Ballparks, not quotes.</li>
@@ -319,6 +460,7 @@ body[data-mode="design"] .topbar,body[data-mode="design"] .tour,body[data-mode="
       <button type="button" class="tnote" id="t-notes" aria-pressed="true" title="Show or hide notes (N)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M7 8h6M7 11h6M7 14h3"/></svg><span>Notes</span></button>
       <button type="button" class="tnav next" id="st-next" aria-label="Next"><span>Next</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 6 6-6 6"/></svg></button>
     </nav>
+    <div class="attrib">Neighbourhood © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<span id="rv-attr" hidden> · Radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a></span></div>
     <div id="err" hidden></div>
   </main>
 </div>
