@@ -77,6 +77,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-ui)}
 .pc-foot button{border:1px solid var(--line);background:var(--panel);color:var(--fg);font:600 11px var(--font-ui);padding:3px 8px;border-radius:6px;cursor:pointer}
 .chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--chip);border-radius:16px;padding:5px 10px 5px 8px;font-size:12px;cursor:pointer;user-select:none}
 .chips input{accent-color:var(--accent);margin:0}
+.lgrp+.lgrp{margin-top:10px}.lgrp h3{margin:0 0 5px;font:600 10.5px/1.2 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lgrp-note{margin:6px 0 0;font-size:11.5px;line-height:1.4;color:var(--muted)}.lgrp-note[hidden]{display:none}
 .fold{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .fold>summary::-webkit-details-marker{display:none}
@@ -98,9 +100,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font-ui)}
 .steps .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--fg);display:grid;place-items:center;font:600 11px var(--font-num)}
 .steps button[aria-pressed="true"] .n{background:var(--fg);color:var(--panel)}
 .steps button[aria-pressed="true"]{font-weight:650}
-/*FUTURE{*/.fut{margin:10px 16px 0;border:1px solid var(--fg);border-radius:10px;padding:12px 14px;background:var(--panel);font-size:12.5px;line-height:1.5;position:relative}
-.fut h3{margin:0 0 6px;font:700 13.5px var(--font-ui)}.louv{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:600}.louv input{flex:1}.louv span{font-weight:400;font-size:11px;color:var(--muted,#777)}.fut ul{margin:0;padding-left:16px}.fut li{margin:3px 0}
-.fut-x{position:absolute;top:6px;right:8px;border:none;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--fg)}/*}FUTURE*/
+
 .card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel-2);font-size:12.5px;line-height:1.5}
 .card h3{margin:0 0 2px;font-size:14px}
 .card .where{color:var(--muted);font-size:11.5px;margin-bottom:8px}
@@ -433,7 +433,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
         <div class="dp-actions"><button type="button" class="btn" id="spec-open">Full spec sheet</button><label class="tgl"><input type="checkbox" id="dims-on" checked>Show in 3D</label></div></section>
       <section class="dp-sec for-design"><h2>Views</h2><div class="dp-views" id="dviews"></div><div class="dp-about" id="dabout"></div></section>
       <section class="dp-sec for-design"><h2>Materials</h2><div id="dmats"></div></section>
-      <section class="dp-sec for-design"><h2>Show</h2><div class="chips" id="layers"></div>
+      <section class="dp-sec for-design"><h2>Show</h2><div id="layers"></div>
         <div class="propcard" id="seasonnote" hidden><div class="pc-row"><i style="background:#dcdedb;box-shadow:inset 0 0 0 1px #999"></i><span><b>Pool closed for winter</b> · Nov–Mar. Ranch Pools cover on and strapped, water in, pump still running. Loungers and umbrella put away</span></div></div>
         <div class="propcard" id="propcard" hidden>
           <div class="pc-row"><i style="background:#fff;box-shadow:inset 0 0 0 1px #999"></i><span><b>Property line</b> · TCAD parcel, approx. ±5 ft. The lot runs ~20 ft past the back fence</span></div>
@@ -454,7 +454,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
         <div class="stats" id="stats"></div>
       </details>
     </div>
-    <div class="dp-foot">To scale. Drag to move, scroll to zoom, the buttons on the right turn and tilt. Lost? Reset view.</div>
+    <div class="dp-foot" hidden>To scale. Drag to move, scroll to zoom, the buttons on the right turn and tilt. Lost? Reset view.</div>
   </aside>
   <main id="wrap" aria-label="3D backyard view">
 <!-- one toolbar: compass, camera, drag mode, reset, weather and time, help, hide everything -->
@@ -470,12 +470,34 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
       <i class="tsep"></i>
       <button type="button" id="d-drag" aria-pressed="false" title="Dragging moves the view. Click to make it turn instead (hold R)" aria-label="Drag to turn"><svg class="i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg><svg class="i-rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 11A7.5 7.5 0 1 0 17.8 16"/><path d="M19.8 5.5v5.5h-5.5"/></svg></button>
       <button type="button" id="n-home" title="Back to the whole yard (H key)" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+      <button type="button" id="bp-btn" aria-pressed="false" title="Plan with dimensions (B)" aria-label="Plan with dimensions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M9.5 9.5v10M12.5 13.5h5M12.5 16.5h3"/></svg></button>
       <i class="tsep"></i>
       <button type="button" id="sky-btn" aria-expanded="false" aria-controls="badge" title="Weather and time" aria-label="Weather and time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><b class="sky-dot"></b></button>
       <button type="button" class="tb-help" id="n-help" title="How to get around" aria-label="How to get around"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2v.1"/></svg></button>
       <button type="button" id="ui-off" title="Hide everything, just the yard (U)" aria-label="Hide all controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
     </div>
     <button type="button" class="ui-on" id="ui-on" title="Show the controls (U)" aria-label="Show the controls" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"/></svg></button>
+    <div id="bp" hidden>
+      <svg id="bp-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down plan of the backyard with dimensions"></svg>
+      <aside class="bp-side" aria-label="Dimensions, notes and quantities"><details open><summary><b>Plan with dimensions</b><span>Straight down, to scale · tap any dimension</span></summary>
+        <div class="bp-key"><span><i class="k-tape"></i>Taped on site</span><span><i class="k-model"></i>From the model</span><span><i class="k-open"></i>Tape and model disagree</span><span><i class="k-photo"></i>Dec 12 photo (tap)</span><span><i class="k-plan"></i>Dashed: still to build</span><span><i class="k-sel"></i>Click any shape for its size</span></div>
+        <details open><summary>Dimensions and notes</summary><ol id="bp-list"></ol></details>
+        <details><summary>Quantities</summary><table id="bp-qty"></table></details>
+      </details></aside>
+      <div class="bp-card" id="bp-card" hidden role="status"></div>
+      <div class="bp-bar" role="toolbar" aria-label="Blueprint tools">
+        <button type="button" id="bp-zo" class="zb" aria-label="Zoom out">−</button><button type="button" id="bp-zi" class="zb" aria-label="Zoom in">+</button>
+        <button type="button" id="bp-fit">Fit</button>
+        <label><input type="checkbox" id="bp-dm" checked> Dimensions</label>
+        <label><input type="checkbox" id="bp-el" checked> Electrical</label>
+        <label><input type="checkbox" id="bp-ph" checked> Photos</label>
+        <label title="Fade in the 3D model under the drawing">3D <input type="range" id="bp-ul" min="0" max="90" value="0" aria-label="Model underlay"></label>
+        <button type="button" id="bp-x" class="x">Back to 3D</button>
+      </div>
+      <div class="bp-scale" aria-hidden="true"><div id="bp-sbar"></div><span id="bp-sval"></span></div>
+      <div class="bp-north" aria-hidden="true">N<svg viewBox="-12 -12 24 24"><circle r="10.5" fill="none" stroke="#e6eef8" stroke-width="1.2"/><path d="M0,-9 L4,5 L0,2.5 L-4,5Z" fill="#e6eef8"/></svg></div>
+      <div class="bp-title" aria-hidden="true">BACKYARD PLAN · REV DEC 13 2026 · FT-IN · LEVELS FROM THE PATIO</div>
+    </div>
     <div id="labels"></div>
     <div id="plabels" hidden></div>
     <div id="pview" hidden role="dialog" aria-label="Progress photo"><img id="pv-img" alt=""><div class="pv-bar"><div class="pv-txt"><b id="pv-t"></b><small id="pv-d"></small></div><div class="pv-btns"><button type="button" id="pv-prev" aria-label="Previous photo">&#8249;</button><span id="pv-n"></span><button type="button" id="pv-next" aria-label="Next photo">&#8250;</button><button type="button" id="pv-x" aria-label="Close photo">&#215;</button></div></div></div>
@@ -522,33 +544,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
             <div class="env-foot"><span id="w-note">Runs on the model's grades. Clay soil, roof water out the downspouts.</span><button type="button" id="w-reset">Reset</button></div></div></div>
       </div>
     </div>
-<!--FUTURE{-->
-      <div class="fut ov" id="fut" hidden><button type="button" class="fut-x" id="fut-x" aria-label="Close">×</button>
-        <h3>Someday plan</h3><label class="louv">Canopy <input type="range" id="shade" min="0" max="100" value="60"> <span>full sun ↔ full shade</span></label>
-        <details class="fut-more"><summary>Office, porch, pergola, budget</summary>
-        <h3 style="margin-top:10px">The office</h3>
-        <ul>
-          <li><b>Structure:</b> 12×8 office plus a 5×8 pool-supply room under one low shed roof, about 9 ft tall at the front and 8 ft at the back, set 5 ft off the back fence (typical rear setback; confirm). Lap siding, white trim and the foundation band to match the house, cedar on the storage end, glass facing the pool. Shell budget ≤ $15k.</li>
-          <li><b>Site:</b> replaces the turf, set close to the paver walkway. Crushed limestone to match the pool tier, the steel edging kept as the bed edge, a low boxwood hedge on the walkway side, a Trex Clam Shell entry deck to match the gate deck.</li>
-          <li><b>Fence side:</b> everything mechanical lives on the east end: subpanel, mini-split condenser and its disconnect, line-set cover, ground rods. The spare's stub is already there.</li>
-          <li><b>Power:</b> 60 A feeder pulled through the 1-1/2" spare (two #6 hots, #6 neutral, #10 ground, copper) into a 60 A subpanel with a main breaker on the east wall. That breaker is the building disconnect, with 36" clear in front (about 4 ft to the steel wall). At the house, ~26 ft of new surface conduit runs from the main panel down the east wall to the spare's capped stub. Two ground rods 6 ft apart; neutral and ground kept separate.</li>
-          <li><b>Circuits:</b> 9–12k BTU mini-split on a 240 V breaker with a disconnect in sight, office receptacles (20 A), lights (15 A), an exterior GFCI.</li>
-          <li><b>Data:</b> Cat6 or fiber through the 1" data conduit. At the house it turns into the wall at the corner (sealed LB) and runs inside to the router; at the office it comes up through the floor to a small switch and Wi-Fi access point.</li>
-          <li><b>First:</b> permit and setbacks for an accessory building with the City, and a load calc on the 200 A service.</li>
-        </ul>
-        <h3 style="margin-top:12px">The rest of the property</h3>
-        <ul>
-          <li><b>Screened porch</b> on the old patio, built like an addition: shingle roof tied in under the eave, cedar ceiling, fan on its own switch, 6" gutters with downspouts piped to the river rock by the fence and the walkway's rock bed.</li>
-          <li><b>Inside:</b> 24×48 porcelain on the slab (sloped 1/8" per ft away from the house), a 12 ft multi-slide door where the slider and window are now (engineered header, temporary shoring, a structural permit), a wide two-tread step up to it, a TV wall east of the door with a recessed media box and in-wall power, a sectional facing it, a rug, and a bistro table for morning coffee.</li>
-          <li><b>Doors:</b> screen doors to the pool, to the west walkway, and to the grill deck; the side gate becomes a horizontal-slat cedar gate to match. Ring camera moves to the beam's east corner (fed from a new box off the porch circuit). Porch all-in roughly $45–80k.</li>
-          <li><b>Retractable canopy</b> over the pad and pool, about 17×27 ft, with no posts: the house end hangs from roof-mount brackets on the porch beam, the far end lands on a steel ledger on the office's front wall. The 27 ft side rails are engineered steel beams painted white. A motorized fabric roof with a remote and a wind sensor runs along them: stacked in its cassette under the porch eave for full sun (just two thin rails overhead), or run out to any point up to the office for full shade.</li>
-          <li><b>In-ground pool:</b> the 10 ft tank sunk with its rim about 4" proud, on a gravel base, with a coping ring of the pad's pavers. Going permanent brings the pool rules with it, to confirm with the city: a 4 ft barrier with self-closing, self-latching gates (the hog-wire back fence likely won't count as is), alarms on house doors that open to the pool, bonding of the steel tank, the pump and a perimeter ring, and a pool permit. Check that Ranch Pools covers an in-ground install.</li>
-          <li><b>Pool equipment:</b> pump and filter move to the office's fence end, beside the mini-split, behind a cedar slat screen, on power from the office subpanel. Two buried 1-1/2" lines run about 20 ft from the tank; the longer run may want a slightly bigger pump.</li>
-          <li><b>West side path:</b> the backyard steppers continue along the house, past the bins, through the side gate and down to the driveway, set in black basalt. Roughly $3–7k.</li>
-          <li><b>Front yard:</b> the white rock comes out and becomes sod; a low boxwood and rosemary bed runs along the house, stops at the front stoop and wraps to the panel side, with nothing planted in the 3 ft in front of the meter and panel. Roughly $5–10k.</li>
-          <li><b>All in</b>, with the office at $25–40k: about $90–165k. $100k covers it only at the low end, so phase it: porch and pergola first if those are the everyday wins, office when the budget catches up. Ballparks, not quotes.</li>
-        </ul></details></div>
-<!--}FUTURE-->
+
     <!-- notes: the explanation for the current view or stop, always in the same place, can be hidden -->
     <section class="note" id="note" aria-live="polite">
       <button type="button" class="note-x" id="note-x" aria-label="Hide notes" title="Hide notes (N)">&times;</button>
