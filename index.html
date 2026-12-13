@@ -364,6 +364,14 @@ body[data-mode="design"] .for-elec,body[data-mode="elec"] .for-design{display:no
 body.ui-off #dpanel,body.ui-off .tbar,body.ui-off #badge,body.ui-off #labels,body.ui-off #fut,body.ui-off .coach,body.ui-off .wtag{display:none!important}
 body.ui-off .attrib{opacity:.55}
 #labels{z-index:1}
+#plabels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.ppin{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;border-radius:12px;background:#1b1d1f;color:#fff;font:600 11px var(--font-num);box-shadow:0 2px 6px rgba(0,0,0,.35);transform:translateY(-8px);white-space:nowrap}
+.ppin svg{width:13px;height:13px}.ppin.on{background:#e8692c}
+#pview{position:absolute;left:12px;bottom:12px;z-index:6;width:min(440px,calc(100% - 24px));background:var(--panel);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);overflow:hidden}
+#pview img{display:block;width:100%;max-height:min(58vh,560px);object-fit:cover;background:#ddd}
+.pv-bar{display:flex;gap:10px;align-items:flex-start;padding:10px 12px}.pv-txt{flex:1;min-width:0}.pv-txt b{display:block;font-size:13px;line-height:1.35;font-weight:600}.pv-txt small{display:block;margin-top:3px;font-size:11px;opacity:.65}
+.pv-btns{display:flex;align-items:center;gap:2px;flex:none}.pv-btns button{border:0;background:none;font-size:20px;line-height:1;width:28px;height:28px;border-radius:6px;cursor:pointer;color:var(--fg)}.pv-btns button:hover{background:rgba(0,0,0,.07)}.pv-btns span{font:600 11px var(--font-num);opacity:.6;min-width:26px;text-align:center}
+body.ui-off #plabels,body.ui-off #pview{display:none!important}
 .attrib{position:absolute;right:10px;bottom:6px;font-size:10.5px;color:var(--muted);background:color-mix(in srgb,var(--panel) 70%,transparent);padding:2px 6px;border-radius:5px;z-index:4}.attrib a{color:inherit}
 
 @media (max-width:720px){.attrib{bottom:58px}body.ui-off .attrib{bottom:6px}}
@@ -468,6 +476,8 @@ body.ui-off .attrib{opacity:.55}
     </div>
     <button type="button" class="ui-on" id="ui-on" title="Show the controls (U)" aria-label="Show the controls" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"/></svg></button>
     <div id="labels"></div>
+    <div id="plabels" hidden></div>
+    <div id="pview" hidden role="dialog" aria-label="Progress photo"><img id="pv-img" alt=""><div class="pv-bar"><div class="pv-txt"><b id="pv-t"></b><small id="pv-d"></small></div><div class="pv-btns"><button type="button" id="pv-prev" aria-label="Previous photo">&#8249;</button><span id="pv-n"></span><button type="button" id="pv-next" aria-label="Next photo">&#8250;</button><button type="button" id="pv-x" aria-label="Close photo">&#215;</button></div></div></div>
     <div class="coach" id="coach" role="dialog" aria-labelledby="coach-h" hidden>
       <h3 id="coach-h">Getting around</h3>
       <ul>
