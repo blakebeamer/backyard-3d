@@ -363,6 +363,7 @@ body[data-mode="design"] .for-elec,body[data-mode="elec"] .for-design{display:no
 .ui-on:hover,.ui-on:focus-visible{opacity:1}.ui-on svg{width:19px;height:19px}.ui-on[hidden]{display:none}
 body.ui-off #dpanel,body.ui-off .tbar,body.ui-off #badge,body.ui-off #labels,body.ui-off #fut,body.ui-off .coach,body.ui-off .wtag{display:none!important}
 body.ui-off .attrib{opacity:.55}
+.coach .credit{margin:10px 0 0;font-size:10.5px;color:var(--muted);text-align:center}.coach .credit a{color:inherit}
 #labels{z-index:1}
 #plabels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .ppin{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:4px;padding:3px 7px 3px 5px;border-radius:12px;background:#1b1d1f;color:#fff;font:600 11px var(--font-num);box-shadow:0 2px 6px rgba(0,0,0,.35);transform:translateY(-8px);white-space:nowrap}
@@ -442,7 +443,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
           <div class="pc-row"><i style="background:#3d8fe0"></i><span><b>Creek</b> · ~50 ft behind the fence. Not in a mapped floodplain</span></div>
           <div class="pc-foot">Public records, Nov 2026 · <button type="button" id="prop-fit">See the whole lot</button></div>
         </div></section>
-      <details class="dp-sec dp-fold for-design"><summary>Grade levels</summary>
+      <details class="dp-sec dp-fold for-design" hidden><summary>Grade levels</summary>
         <dl class="kv" id="glock"></dl>
         <div class="hint" style="margin-top:8px">Locked in. Measured from the patio slab.</div>
         <div hidden><button type="button" class="link-btn" id="g-reset">Reset</button>
@@ -487,6 +488,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
         <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></i><div><b data-m="Double-click to fly somewhere" data-t="Double-tap to fly somewhere">Double-click to fly somewhere</b><span data-m="Lost? Press Reset" data-t="Lost? Press the house button">Lost? Press Reset</span></div></li>
       </ul>
       <button type="button" class="go" id="coach-go">Got it</button>
+      <p class="credit">Neighbourhood map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
     </div>
 
 
@@ -561,7 +563,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
       <button type="button" class="tnote" id="t-notes" aria-pressed="true" title="Show or hide notes (N)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M7 8h6M7 11h6M7 14h3"/></svg><span>Notes</span></button>
       <button type="button" class="tnav next" id="st-next" aria-label="Next"><span>Next</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 6 6-6 6"/></svg></button>
     </nav>
-    <div class="attrib">Neighbourhood © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors<span id="rv-attr" hidden> · Radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a></span></div>
+    <div class="attrib" id="attrib" hidden><span id="rv-attr">Radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a></span></div>
     <div id="err" hidden></div>
   </main>
 </div>
