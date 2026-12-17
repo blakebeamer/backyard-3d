@@ -334,6 +334,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 /* one docked panel drives both modes; the old floating top bar, notes card and tour bar are retired */
 .topbar,.tour,.note{display:none!important}
 body[data-mode="design"] .for-elec,body[data-mode="elec"] .for-design{display:none!important}
+body[data-mode="pool"] .for-elec,body[data-mode="pool"] .for-design{display:none!important}
+body:not([data-mode="pool"]) .for-pool{display:none!important}
+body[data-mode="pool"] #waterui,body[data-mode="pool"] .live-row{display:none!important}
+.dp-tabs button{white-space:nowrap;padding-left:6px;padding-right:6px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:12.3px;line-height:1.35}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font:600 12px/1.35 var(--font-num);color:var(--fg);text-align:right}
 .dp-about .kv{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
@@ -546,10 +550,11 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
     <div class="dp-head">
       <button type="button" class="guide-btn" id="guide-btn" title="Take the quick tour" aria-label="Take the quick tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2v.1"/></svg>Guide</button>
       <div class="dp-brand"><b>Backyard 3D</b><span id="pn-sub">Building the scene…</span><div class="progress" id="prog"><i></i></div></div>
-      <div class="tabs dp-tabs" role="group" aria-label="Mode"><button type="button" id="tab-d2" aria-pressed="true">Design</button><button type="button" id="tab-e2" aria-pressed="false">Electrical</button></div>
+      <div class="tabs dp-tabs" role="group" aria-label="Mode"><button type="button" id="tab-d2" aria-pressed="true">Design</button><button type="button" id="tab-e2" aria-pressed="false">Electrical</button><button type="button" id="tab-p2" aria-pressed="false">Pool delivery</button></div>
       <label class="live-row"><span class="dot"></span><span class="lr-t"><b>Live</b> <small id="live-line">Real light and weather in Oak Hill right now</small></span><span class="sw"><input type="checkbox" id="live-on"><i></i></span></label>
     </div>
     <div class="dp-scroll">
+      <section class="dp-sec for-pool"><h2>Pool delivery · Ranch Pools</h2><div class="dp-views" id="pviews"></div><div class="dp-about" id="pabout"></div></section>
       <section class="dp-sec for-elec"><h2>Walkthrough</h2><div class="dp-views" id="eviews"></div><div class="dp-about" id="eabout"></div></section>
       
       <section class="dp-sec for-elec"><h2>Key measurements</h2><dl class="kv" id="emeas"></dl>
@@ -640,7 +645,7 @@ body.ui-off #plabels,body.ui-off #pview{display:none!important}
     <!-- top left: what this is, which mode, and the two settings popovers -->
     <header class="topbar">
       <div class="brand"><b>Backyard 3D</b><span>Electrical walkthrough</span></div>
-      <div class="tabs" role="group" aria-label="Mode"><button type="button" id="tab-d" aria-pressed="false">Design</button><button type="button" id="tab-e" aria-pressed="true">Electrical</button></div>
+      <div class="tabs" role="group" aria-label="Mode"><button type="button" id="tab-d" aria-pressed="false">Design</button><button type="button" id="tab-e" aria-pressed="true">Electrical</button><button type="button" id="tab-p" aria-pressed="false">Pool delivery</button></div>
     </header>
 
     <div class="badge env" id="badge" data-env="live">
